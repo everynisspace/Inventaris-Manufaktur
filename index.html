@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventaris Barang – BBPVP Serang</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><i data-lucide="boxes"></i><div><b>Inventaris Barang</b><small>Kejuruan Manufaktur</small></div></div>
+  <nav>
+    <a href="#dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+    <a href="#barang"><i data-lucide="package"></i>Barang</a>
+    <a href="#laporan"><i data-lucide="file-text"></i>Laporan</a>
+    <a href="#setting"><i data-lucide="settings"></i>Setting</a>
+  </nav>
+</aside>
+<main>
+  <header><h1 id="title">Dashboard</h1><button id="reload" class="ghost">Muat ulang</button></header>
+  <div id="loading" hidden>Memuat data…</div>
+
+  <section id="dashboard">
+    <div id="stats" class="grid"></div>
+    <div class="grid two">
+      <div class="card"><h2>Barang per ruang</h2><div id="rooms"></div></div>
+      <div class="card"><h2>Kondisi barang</h2><div id="donut"></div><p id="legend"></p></div>
+    </div>
+    <div class="card"><h2>Data terbaru</h2><ul id="recent"></ul></div>
+  </section>
+
+  <section id="barang">
+    <div class="bar"><input id="search" type="search" placeholder="Cari nama, merek, atau spesifikasi" aria-label="Cari barang"><button id="add">+ Tambah Barang</button></div>
+    <div id="filters" class="bar"></div>
+    <div id="table"></div>
+  </section>
+
+  <section id="laporan">
+    <div id="rfilters" class="bar"></div>
+    <button id="print">Cetak Laporan</button>
+    <div class="report card">
+      <div class="kop"><h2>LAPORAN INVENTARIS BARANG</h2><b>BBPVP SERANG<br>KEJURUAN MANUFAKTUR</b><p id="date"></p></div>
+      <p id="summary"></p>
+      <div id="rtable"></div>
+    </div>
+  </section>
+
+  <section id="setting"><div id="settings" class="grid two"></div></section>
+</main>
+<dialog id="modal">
+  <form>
+    <h2 id="mtitle"></h2>
+    <div id="fields"></div>
+    <p id="err" role="alert"></p>
+    <div class="bar end"><button type="button" class="ghost" id="cancel">Batal</button><button id="save">Simpan</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
